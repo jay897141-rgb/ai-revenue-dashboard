@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Business Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="font-family: Arial; text-align: center; background-color: #f4f6f9;">
+
+<div style="width:600px; margin:auto; background:white; padding:30px; margin-top:40px; border-radius:10px;">
+
+    <h2>AI Revenue & Profit Dashboard</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required><br><br>
+        <input type="number" name="adspend" placeholder="Next Month Ad Spend" required><br><br>
+        <input type="number" name="cost" placeholder="Total Cost" required><br><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if prediction %}
+        <hr>
+
+        <h3>Predicted Revenue: ₹ {{ prediction }}</h3>
+        <h3>Predicted Profit: ₹ {{ profit }}</h3>
+        <h3>Profit Margin: {{ margin }}%</h3>
+        <h3>{{ recommendation }}</h3>
+
+        <canvas id="chart" width="400" height="200"></canvas>
+
+        <script>
+            const labels = JSON.parse('{{ labels | tojson | safe }}');
+            const values = JSON.parse('{{ values | tojson | safe }}');
+
+            const ctx = document.getElementById('chart').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Revenue',
+                        data: values,
+                        borderWidth: 2
+                    }]
+                }
+            });
+        </script>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

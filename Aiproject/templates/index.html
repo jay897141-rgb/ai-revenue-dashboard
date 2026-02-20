@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Revenue Prediction AI</title>
+</head>
+<body style="font-family: Arial; text-align: center; margin-top: 50px;">
+
+    <h2>Revenue Prediction AI</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required><br><br>
+        <input type="number" name="adspend" placeholder="Next Month Ad Spend" required><br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Revenue: ₹ {{ prediction }}</h3>
+    {% endif %}
+
+</body>
+</html>
