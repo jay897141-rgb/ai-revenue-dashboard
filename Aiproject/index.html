@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>AI Revenue Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>AI Revenue Predictor</h1>
+
+    <input type="number" id="month" placeholder="Enter Month">
+    <input type="number" id="revenue" placeholder="Previous Revenue">
+
+    <button onclick="predictRevenue()">Predict</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function predictRevenue() {
+    let revenue = document.getElementById("revenue").value;
+    let prediction = parseInt(revenue) + 5000; // dummy logic
+    document.getElementById("result").innerHTML = "Predicted Revenue: ₹ " + prediction;
+}
+</script>
+
+</body>
+</html>
