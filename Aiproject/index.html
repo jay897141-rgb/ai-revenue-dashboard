@@ -1,53 +1,86 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AI Business Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <title>AI Revenue Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
 </head>
-<body style="font-family: Arial; text-align: center; background-color: #f4f6f9;">
 
-<div style="width:600px; margin:auto; background:white; padding:30px; margin-top:40px; border-radius:10px;">
+<body>
 
-    <h2>AI Revenue & Profit Dashboard</h2>
+<div class="card">
+    <h1>AI Revenue Predictor</h1>
 
-    <form method="POST" enctype="multipart/form-data">
-        <input type="file" name="file" required><br><br>
-        <input type="number" name="adspend" placeholder="Next Month Ad Spend" required><br><br>
-        <input type="number" name="cost" placeholder="Total Cost" required><br><br>
-        <button type="submit">Analyze</button>
-    </form>
+    <input type="number" id="month" placeholder="Enter Month">
+    <input type="number" id="revenue" placeholder="Previous Revenue">
 
-    {% if prediction %}
-        <hr>
+    <button onclick="predictRevenue()">Predict</button>
 
-        <h3>Predicted Revenue: ₹ {{ prediction }}</h3>
-        <h3>Predicted Profit: ₹ {{ profit }}</h3>
-        <h3>Profit Margin: {{ margin }}%</h3>
-        <h3>{{ recommendation }}</h3>
-
-        <canvas id="chart" width="400" height="200"></canvas>
-
-        <script>
-            const labels = JSON.parse('{{ labels | tojson | safe }}');
-            const values = JSON.parse('{{ values | tojson | safe }}');
-
-            const ctx = document.getElementById('chart').getContext('2d');
-
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'Revenue',
-                        data: values,
-                        borderWidth: 2
-                    }]
-                }
-            });
-        </script>
-    {% endif %}
-
+    <div class="result" id="result"></div>
 </div>
+
+<script>
+function predictRevenue() {
+    let revenue = document.getElementById("revenue").value;
+    let prediction = parseInt(revenue) + 5000; // dummy logic
+    document.getElementById("result").innerHTML = "Predicted Revenue: ₹ " + prediction;
+}
+</script>
 
 </body>
 </html>
